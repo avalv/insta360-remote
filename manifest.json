@@ -1,0 +1,11 @@
+{
+  "name": "Insta360 Remote",
+  "version": "1.0",
+  "author": "avalv",
+  "description": "BLE remote for Insta360 X4",
+  "type": "device",
+  "usage": "workout",
+  "modificationTime": 1744358400,
+  "template": [{ "name": "t.html" }],
+  "out": [{ "name": "con" }, { "name": "rec" }]
+}

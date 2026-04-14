@@ -1,0 +1,31 @@
+<uiView onLoad="function drawOff(c){var w=c.width,h=c.height,cx=w/2,cy=h/2,r=Math.min(w,h)/2-5;c.lineWidth=6;c.strokeStyle='#888888';c.beginPath();c.arc(cx,cy,r,0,6.283);c.stroke();c.fillStyle='#444444';c.beginPath();c.arc(cx,cy,r*0.35,0,6.283);c.fill();}function drawOn(c){var w=c.width,h=c.height,cx=w/2,cy=h/2,r=Math.min(w,h)/2-5;c.fillStyle='#FF2020';c.beginPath();c.arc(cx,cy,r,0,6.283);c.fill();}">
+  <div id="suuntoplus">
+    <div class="sp-t-m p-hc" style="top:calc(8% - 50%e)">INSTA360</div>
+
+    <div id="modeName" class="sp-c-cyan p-hc sp-t-s" style="top:calc(18% - 50%e)">VIDEO</div>
+
+    <object id="ledOff" type="canvas" build="ctx=>drawOff(ctx)"
+      style="position:absolute; left:calc(50% - 50%e); top:28%; width:100px; height:100px;" />
+
+    <object id="ledOn" type="canvas" build="ctx=>drawOn(ctx)"
+      style="position:absolute; left:calc(50% - 50%e); top:28%; width:100px; height:100px; visibility:hidden;" />
+
+    <div id="stat" class="cm-mid p-hc sp-t-l" style="top:calc(63% - 50%e)">READY</div>
+
+    <div id="dur" class="sp-c-red p-hc sp-t-s f-num" style="top:calc(75% - 50%e)">&#xA0;</div>
+
+    <div id="pend" class="sp-c-orange p-hc sp-t-s" style="top:calc(83% - 50%e)">&#xA0;</div>
+
+    <div class="cm-mid p-hc sp-t-s" style="top:calc(90% - 50%e)">UP: shutter  DN: stop</div>
+
+    <div id="conn" class="p-hc sp-t-s" style="top:calc(96% - 50%e); color:#FF3030">&#9679;</div>
+
+    <userInput>
+      <pushButton name="up"
+        onClick="$.put('/Zapp/{zapp_index}/Event', 1, null, 'int32');"
+        onLongPressStart="$.put('/Zapp/{zapp_index}/Event', 3, null, 'int32');" />
+      <pushButton name="down"
+        onClick="$.put('/Zapp/{zapp_index}/Event', 2, null, 'int32');" />
+    </userInput>
+  </div>
+</uiView>

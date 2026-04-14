@@ -1,0 +1,12 @@
+# Build artifacts
+*.dev
+*.fea
+
+# OS
+.DS_Store
+
+# Claude/editor
+.claude/
+
+# Local reference materials (SuuntoPlus Editor bundled docs — not part of this project)
+_reference/
